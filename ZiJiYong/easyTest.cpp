@@ -1,9 +1,24 @@
 #include <iostream>
 using namespace std;
 int main(){
-    int left = 0;
-    int right = 1;
-    int middle = left + ( right - left) / 2 ;
-    cout << middle;
+    unsigned int x = 3;
+    typedef unsigned char* pointer;
+    pointer start;
+    int a = 12345;
+    start = (pointer) &a;
+
+    size_t len = sizeof(a);
+    for (size_t i = 0; i < len; i++)
+    {
+        printf("%p\t%d\n",start +i ,start[i]);
+        printf("\n");
+    }
+    
+    // for (unsigned int i = x-1; i < x; i--)
+    // {
+    //     cout << "ERROR" << endl;
+    // }
+    
+    //cout << x + y;
 }
 
