@@ -1,18 +1,18 @@
 #include <iostream>
 using namespace std;
 int main(){
-    unsigned int x = 3;
-    typedef unsigned char* pointer;
-    pointer start;
-    int a = 12345;
-    start = (pointer) &a;
+//     unsigned int x = 3;
+//     typedef unsigned char* pointer;
+//     pointer start;
+//     int a = 12345;
+//     start = (pointer) &a;
 
-    size_t len = sizeof(a);
-    for (size_t i = 0; i < len; i++)
-    {
-        printf("%p\t%d\n",start +i ,start[i]);
-        printf("\n");
-    }
+//     size_t len = sizeof(a);
+//     for (size_t i = 0; i < len; i++)
+//     {
+//         printf("%p\t%d\n",start +i ,start[i]);
+//         printf("\n");
+//     }
     
     // for (unsigned int i = x-1; i < x; i--)
     // {
@@ -20,5 +20,7 @@ int main(){
     // }
     
     //cout << x + y;
+
+    cout << sizeof(int*);
 }
 
