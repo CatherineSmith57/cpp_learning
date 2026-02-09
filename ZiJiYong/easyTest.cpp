@@ -1,4 +1,5 @@
 #include <iostream>
+#include<string>
 using namespace std;
 int main(){
 //     unsigned int x = 3;
@@ -21,6 +22,19 @@ int main(){
     
     //cout << x + y;
 
-    cout << sizeof(int*);
+    //cout << sizeof(int*);
+    string str;
+    while (getline(cin,str))
+    {
+        //if(str == "") break;
+        if (str.empty()) {
+            break;
+        }
+        else cout << "continue" << endl;
+    }
+    /*
+    abc 1 new
+    wer 2 old
+    */
 }
 
