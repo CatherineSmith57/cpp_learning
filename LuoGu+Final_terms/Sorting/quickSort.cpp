@@ -64,8 +64,6 @@ void qsort(int* & num , int left ,int right)
     } while (l <= r);
     if(left < r) qsort(num,left,r);
     if(l < right) qsort(num,l,right);
-    return;
-
 }
 
 int main(){
