@@ -16,7 +16,7 @@ struct Cache{
 bool find_w(Node *head, int num){
     while (head != NULL && head->value != num)
         head = head->next;
-    if(head != NULL) return true;
+    if(head != NULL && head->value == num) return true;
     else 
         return false;
     
@@ -47,8 +47,11 @@ int main(){
             Node *newNode = new Node;
             newNode->value = num;
             newNode->next = cache->head;
+            cache->head = newNode;
+            if (cnt == 1)
+                cache->tail = cache->head;
             cache->capacity++;
-            if (cache->capacity == m)
+            if (cache->capacity > m)
             {
                 Node *p = prev_tail(cache->head,cache->tail);
                 p->next = NULL;
@@ -59,5 +62,13 @@ int main(){
             
         }
     }
+    // release memory
+    while(cache->head != NULL)
+    {
+        Node *temp = cache->head;
+        cache->head = temp->next;
+        delete temp;
+    }
+    delete cache;
     cout << cnt;
 }
