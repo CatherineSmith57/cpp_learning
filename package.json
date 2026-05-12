@@ -1,0 +1,24 @@
+{
+  "name": "cpp2daily",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CatherineSmith57/cpp_learning.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/CatherineSmith57/cpp_learning/issues"
+  },
+  "homepage": "https://github.com/CatherineSmith57/cpp_learning#readme",
+  "dependencies": {
+    "openai": "^6.37.0"
+  }
+}

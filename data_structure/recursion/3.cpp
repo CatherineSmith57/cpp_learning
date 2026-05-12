@@ -3,7 +3,6 @@
 
 #include <iostream>
 #include <string>
-#include <vector>
 using namespace std;
 
 
@@ -36,8 +35,7 @@ struct list         //without head
         }
         cap++;
     }
-    void KMP_List();
-    void KMP_List(list<T>* t);
+    void find_appear(list<T>* t,int start);
     T& operator [](int k){
         Node<T>* cur = head;
         for (int i = 0; i < k; i++)
@@ -46,40 +44,41 @@ struct list         //without head
         }
         return cur->val;
     }
+    string mk_str(int start,int len){
+        Node<T>* cur = head;
+        string result = "";
+        while (cur && start)
+        {
+            start--;
+            cur = cur->next;
+        }
+        while (cur && len)
+        {
+            len--;
+            result += cur->val;
+            cur = cur->next;
+        }
+        return result;
+    }
 };
 int cnt;
 
-template<class T>
-bool cmp_bf(list<T>* s , list<T>* t,int is,int js){
-    int i = is,j = js;
-    if (i >= s->cap || j >= t->cap)
-    {
-        return 0;
-    }
-    else if (s[i] == t[j])
-    {
-        bool f = cmp_bf(s,t,i+1,j+1);
-        if (!f)
-        {
-            return 0;
-        }
-        else return 1;
-    }
-    else {
-        cnt++;
-        return 0;
-    }
-}
 
 template<class T>
-T& list<T>::operator[](int k) {
-    Node<T>* cur = head;
-    for (int i = 0; i < k; i++)
+void list<T>::find_appear(list<T>* t,int start){
+    if (start + t->cap > cap) return; // Base case: not enough characters left
+    
+    string t_str = t->mk_str(0,t->cap);
+    string s_str = mk_str(start,t->cap);
+    //cout << t_str << " " << s_str << endl; 
+    if (t_str == s_str)
     {
-        cur = cur->next;
+        cnt++;
     }
-    return cur->val;
+    this->find_appear(t,start+1);
 }
+
+
 
 
 
@@ -94,12 +93,11 @@ int main(){
     {
         s_->push(s[i]);
     }
+    
     for (int i = 0; i < lent; i++)
     {
         t_->push(t[i]);
     }
-    t_->KMP_List();
-    s_->KMP_List(t_);
-    cmp_bf(s_,t_,0,0);
+    s_->find_appear(t_,0);
     cout << cnt;
 }

@@ -13,39 +13,89 @@ struct Lino
 {
 
     T data;
-    bool flag;
     Lino<T>* next;
-    Lino<T>():data(""),flag(0), next(nullptr){}
-    Lino<T>(Lino<T>*& ln):data(ln->data),flag(ln->flag),next(ln->next){}
+    Lino<T>():data(""), next(nullptr){}
+    Lino<T>(T v):data(v), next(nullptr){}
+    Lino<T>(Lino<T>*& ln):data(ln->data),next(ln->next){}
 };
 
 template <class T>
-struct List
-{
-    Lino<T>* head; 
-    Lino<T>* tail; 
-    List<T>* nextL; 
-    List():head(nullptr),tail(nullptr),nextL(nullptr) {}  
-    void add(Lino<T>* &lno){
-        if (!head)
+struct DataL{
+    Lino<T>* head;
+    Lino<T>* tail;
+    DataL<T>* nextL;
+    int size;
+    DataL():head(nullptr),tail(nullptr),nextL(nullptr),size(0) {}
+    void addEle(T v){
+        Lino<T>* new_ln = new Lino<T>(v);
+        if (head == nullptr)
         {
-            head = lno;
-            head->next = nullptr;
+            head = new_ln;
             tail = head;
+            size++;
+            return;
         }
-        else
+        else{
+            tail->next = new_ln;
+            tail = new_ln;
+            size++;
+        }
+        
+    }
+    T operator[](int i){
+        Lino<T>* cn = head;
+        while (cn != nullptr && i)
         {
-            tail->next = lno;
-            tail = lno;
+            i--;
+            cn = cn->next;
         }
+        if (cn)
+        {
+            return cn->data;
+        }
+        return T(); // wawawa return default constructed T instead of NULL
     }
     void clear(){
-        Lino<T> *cn = head;
+        Lino<T>* cn = head;
         while (cn != nullptr)
         {
             Lino<T>* tn = cn;
             cn = cn->next;
             delete tn;
+        }
+        head = nullptr;
+        tail = nullptr;
+    }
+};
+
+template <class T>
+struct Matrix
+{
+    DataL<T>* head; 
+    DataL<T>* tail; 
+    Matrix<T>* nextM; 
+    Matrix():head(nullptr),tail(nullptr),nextM(nullptr) {}  
+    void add(DataL<T>* &dtL){
+        if (!head)
+        {
+            head = dtL;
+            head->nextL = nullptr;
+            tail = head;
+        }
+        else
+        {
+            tail->nextL = dtL;
+            tail = dtL;
+        }
+    }
+    void clear(){
+        DataL<T>* cL = head;
+        while (cL != nullptr)
+        {
+            DataL<T>* tL = cL;
+            cL = cL->nextL;
+            tL->clear();
+            delete tL;
         }
         head = nullptr;
         tail = nullptr;
@@ -61,36 +111,43 @@ struct List
 template <class T>
 struct table
 {
-    List<T>* headL;
-    List<T>* tailL;
-    table():headL(nullptr),tailL(nullptr) {}
-    void addValid(List<T>* &VL){
-        if (!headL)
+    Matrix<T>* Mah;
+    Matrix<T>* Mat;
+    table():Mah(nullptr),Mat(nullptr) {}
+    void addValid(Matrix<T>* &VM){
+        if (!Mah)
         {
-            headL = VL;
-            headL->nextL = nullptr;
-            tailL = headL;
+            Mah = VM;
+            Mah->nextM = nullptr;
+            Mat = Mah;
         }
         else{
-            tailL->nextL = VL;
-            tailL = VL;
+            Mat->nextM = VM;
+            Mat = VM;
+            Mat->nextM = nullptr;
         }
     }
-    void show(int i){
+    void show(int i){                   //change it
         
-        List<T>* cL = headL;
+        Matrix<T>* cL = Mah;
         while (cL != nullptr && i)
         {
             i--;
-            cL =  cL->nextL;        //find the i result
+            cL =  cL->nextM;        //find the i result
         }
         if (cL)
         {
-            Lino<T>* cn = cL->head;     //current node
-            while (cn != nullptr)
+            DataL<T>* cD = cL->head;     //current dataL
+            while (cD != nullptr)
             {
-                fout << cn->data << endl;
-                cn = cn->next;
+                Lino<T>* cn = cD->head;     //current node
+                while (cn != nullptr)
+                {
+                    fout << cn->data;
+                    cn = cn->next;
+                }
+                fout << endl;
+                cD = cD->nextL;
             }
         }
         
@@ -99,113 +156,122 @@ struct table
 };
 
 table<string> tb;
-List<string> *L1 = new List<string>,*L2 = new List<string>;
+Matrix<string> *M1 = new Matrix<string>,*M2 = new Matrix<string>;
 
-void input1(int m,int n){   // wrong 
-    int j = 0;              // make sure m rows of input
-    while (j < m)
+void input1(int m,int n){
+    for (int i = 0; i < m; i++)
     {
-        string line;
-        getline(fin,line);
-        //fin.ignore();           //how to use this function
-        if (line != "")
+        DataL<string>* new_dtL = new DataL<string>();
+        string ele;
+        for (int j = 0; j < n; j++)
         {
-            Lino<string>* new_ln = new Lino<string>();
-            new_ln->data = line;
-            L1->add(new_ln);
-            j++;            
+            fin >> ele;
+            new_dtL->addEle(ele);
         }
-        //cout << line << endl;
-    }
-
-}
-
-void input2(int m,int n){       // wrong  no reflash
-    int j = 0;
-    while (j < m)
-    {
-        string line;
-        getline(fin,line);
-        //fin.ignore();
-        if (line != "")
-        {
-            Lino<string>* new_ln = new Lino<string>();
-            new_ln->data = line;
-            L2->add(new_ln);
-            j++;            
-        }
-        //cout << line << endl;
+        M1->add(new_dtL);
     }
 }
-bool Dicar(int n1,int n2){
+
+void input2(int m,int n){
+    for (int i = 0; i < m; i++)
+    {
+        DataL<string>* new_dtL = new DataL<string>();
+        string ele;
+        for (int j = 0; j < n; j++)
+        {
+            fin >> ele;
+            new_dtL->addEle(ele);
+        }
+        M2->add(new_dtL);
+    }
+}
+
+template<class T>
+bool Dicar(int n1,int n2, string type){
     int Ri,Sj;
     fin >> Ri >> Sj;
-    //cout << Ri << Sj << " %" << endl;
 
-    Lino<string>* c1 = L1->head;
-    Lino<string>* c2 = L2->head;
-    if (Ri > n1 || Sj > n2)
+    DataL<string>* datL1 = M1->head;
+    Matrix<string> *M3 = new Matrix<string>;
+
+    if (Ri > n1 || Sj > n2 || Ri < 1 || Sj < 1)
     {
         return 0;                       //invalid
     }
     
-    List<string> *L3 = new List<string>;
-    while (c1 != nullptr)
+    while (datL1 != nullptr)
     {
-        while (c2 != nullptr)
+        DataL<string>* datL2 = M2->head;
+        while (datL2 != nullptr)
         {
-            Lino<string>* new_n =new Lino<string>(c1);
-            //cout << new_n->data << " #  " << c2->data << "   ~ ";
-            new_n->data = new_n->data + " " + c2->data;
-            istringstream strin(new_n->data);
-            string s1,s2;
-            //cout << new_n->data << "  # " << endl;
-            for (int i = 1; i <= Ri; i++)
-            {
-                strin >> s1; 
-            }
-            for (int i = 1; i <= Sj; i++)
-            {
-                strin >> s2; 
-                //cout << s2 << "^^^" << endl;
-            }
-            
-            if (s1 > s2)
-            {
-                new_n->flag = 1;
-                L3->add(new_n);
-                //cout << s1 << " " << s2 << endl;
-            }
-            c2 = c2->next;
-        }
-        c2 = L2->head;
-        c1 = c1->next;
+            string str1 = (*datL1)[Ri-1]; // Index from 0
+            string str2 = (*datL2)[Sj-1];
 
+            bool greater = false;
+            if (type == "int") {
+                if (stoi(str1) > stoi(str2)) greater = true;
+            } else {
+                if (str1 > str2) greater = true;
+            }
+
+            if (greater)
+            {
+                DataL<string>* v_L = new DataL<string>();
+                string line = "";
+                for (int i = 0; i < n1; i++)
+                {
+                    line += ((*datL1)[i] + " ");
+                }
+                for (int i = 0; i < n2; i++)
+                {
+                    line += ((*datL2)[i] + " ");
+                }
+                v_L->addEle(line);
+                M3->add(v_L);
+            }
+            datL2 = datL2->nextL;
+        }
+        datL1 = datL1->nextL;
     }
-    tb.addValid(L3);
+    tb.addValid(M3);
     return 1;
 }
 int main(){
     int k;
-    int m1,n1,m2,n2;
+    int m1,n1,m2,n2,valid_cnt = 0;
     fin >> k;
     fin.ignore();
-    //fout << "对于上述in.txt输入，输出out.txt ：" << endl;
     for (int i = 1; i <= k; i++)
     {
         string type;
         fin >> type;
         fout << "第" << i << "个" << type <<  "样例:" << endl;
-        if (type == "char" || type == "int")
+        if (type == "char")
         {
             fin >> m1 >> n1;
             input1(m1,n1);
             fin >> m2 >> n2;
-            //cout << m2 << " " << n2;
-            input2(m2,n2);      // till now correct
-            if (Dicar(n1,n2))
+            input2(m2,n2);
+            if (Dicar<char>(n1,n2, type))
             {
-                tb.show(i-1);
+                tb.show(valid_cnt);
+                valid_cnt++;
+            }
+            else
+            {
+                fout << "列号超出范围!" << endl;
+            }
+        }
+        else if (type == "int")
+        {
+            fin >> m1 >> n1;
+            input1(m1,n1);
+            fin >> m2 >> n2;
+            input2(m2,n2);
+            if (Dicar<int>(n1,n2, type))
+            {
+                tb.show(valid_cnt);
+                valid_cnt++;
             }
             else
             {
@@ -214,11 +280,12 @@ int main(){
         }
         else fout << "未知的数据类型: " << type << endl;
         fout << endl;
-        L1->clear();
-        L2->clear();
+        M1->clear();
+        M2->clear();      
+        
     }
-    delete L1;
-    delete L2;
+    delete M1;
+    delete M2;
 
 }
 
