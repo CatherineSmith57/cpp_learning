@@ -1,0 +1,64 @@
+#include <iostream>
+#include <vector>
+#include <queue>
+using namespace std;
+
+bool visited[900] = {0};
+struct Graph {
+    vector<vector<int>> AdjList;
+    size_t V;
+    size_t E;
+    void Space(int n){
+        AdjList.resize(n+1);
+    }
+};
+
+void BFS(Graph G,int start){
+    queue<int> q;
+    q.push(start);
+    while (!q.empty())
+    {
+        int u = q.front(); q.pop();
+        for (int i : G.AdjList[u])
+        {
+            if (!visited[i])
+            {
+                q.push(i);
+                visited[i] = true;
+            }
+        }
+        
+    }
+    
+}
+
+
+int ConnectedComponent(Graph G){
+    int cnt = 0;
+    for (size_t i = 1; i <= G.V; i++)
+    {
+        if (!visited[i])
+        {
+            BFS(G, i);
+            cnt++;
+        }
+        
+    }
+    return cnt;
+}
+
+int main(){
+    Graph G;
+    // input
+    cin >> G.V >> G.E;
+    G.Space(G.V);
+    for (size_t i = 0; i < G.E; i++)
+    {
+        int u,v;
+        cin >> u >> v;
+        G.AdjList[u].push_back(v);
+        G.AdjList[v].push_back(u);
+    }
+    int cnt =  ConnectedComponent(G);
+    cout << cnt;
+}
