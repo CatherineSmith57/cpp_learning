@@ -3,7 +3,7 @@
 #include <queue>
 using namespace std;
 
-bool visited[900] = {0};
+vector<bool> visited;
 struct Graph {
     vector<vector<int>> AdjList;
     size_t V;
@@ -13,9 +13,10 @@ struct Graph {
     }
 };
 
-void BFS(Graph G,int start){
+void BFS(const Graph& G,int start){
     queue<int> q;
     q.push(start);
+    visited[start] = true;
     while (!q.empty())
     {
         int u = q.front(); q.pop();
@@ -33,7 +34,7 @@ void BFS(Graph G,int start){
 }
 
 
-int ConnectedComponent(Graph G){
+int ConnectedComponent(const Graph& G){
     int cnt = 0;
     for (size_t i = 1; i <= G.V; i++)
     {
@@ -52,6 +53,7 @@ int main(){
     // input
     cin >> G.V >> G.E;
     G.Space(G.V);
+    visited.resize(G.V+1);
     for (size_t i = 0; i < G.E; i++)
     {
         int u,v;

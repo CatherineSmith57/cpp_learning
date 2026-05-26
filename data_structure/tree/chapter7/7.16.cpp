@@ -48,27 +48,32 @@ Btnode* create_bt(){
     
 }
 
+bool is_leaf(Btnode* root){
+    return !root->lchild && !root->rchild;
+}
+
 bool is_cptbt(Btnode* root){
+    if (!root)
+    {
+        return 1;
+    }
+    
     queue<Btnode*> q;
     q.push(root);
-    bool normal = 1;
-    bool end_l = 0;
+    bool flag = 0;
     Btnode *last = root, *nlast = nullptr;
     while (!q.empty())
     {
         root = q.front(); q.pop();
-        if (!root->lchild && !root->rchild)
-        {
-            end_l = 1;
-        }
-
-        if (!end_l)
-        {
-            if ((!root->lchild && !root->rchild)
-                 && (!root->lchild)
-                 && ((!root->rchild) && root != last) )
-        }
         
+        if (flag && !is_leaf(root))
+        {
+            return 0;
+        }
+        if (!root->lchild && root->rchild)
+        {
+            return 0;
+        }
         
         if (last && last == root)
         { 
@@ -82,6 +87,7 @@ bool is_cptbt(Btnode* root){
                 q.push(root->rchild);
                 nlast = root->rchild;
             }
+            last = nlast;
         }
         else{
             if (root->lchild)
@@ -94,9 +100,14 @@ bool is_cptbt(Btnode* root){
                 q.push(root->rchild);
                 nlast = root->rchild;
             }
+
+        }
+        if ((root->lchild && !root->rchild) || is_leaf(root))
+        {
+            flag = 1;
         }
     }
-    
+    return 1;
 }
 
 int main(){
