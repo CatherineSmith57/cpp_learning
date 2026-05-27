@@ -134,7 +134,7 @@ int main(){
         char c, colon;
         string wstr;
         cin >> c >> colon >> wstr;
-        long long w = parseWeightScaled(wstr);
+        long long w = parseWeightScaled(wstr);      //acuravy problem
         BtNode* nn = new BtNode(c, w);
         pq.push(nn);
     }
