@@ -16,10 +16,10 @@ struct Graph {
 void BFS(const Graph& G,int start){
     queue<int> q;
     q.push(start);
-    visited[start] = true;
     while (!q.empty())
     {
         int u = q.front(); q.pop();
+        visited[u] = true;
         for (int i : G.AdjList[u])
         {
             if (!visited[i])
@@ -36,7 +36,8 @@ void BFS(const Graph& G,int start){
 
 int ConnectedComponent(const Graph& G){
     int cnt = 0;
-    for (size_t i = 1; i <= G.V; i++)
+    int end = G.V-1;
+    for (int i = 0;i <= end; i++)
     {
         if (!visited[i])
         {
