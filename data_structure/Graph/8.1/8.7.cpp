@@ -38,7 +38,7 @@ void input(Graph& g){
 
     
 }
-int tt = 0;
+int tt = 0;     // for counting
 void dfs(Graph g, int v){
     cout << v << " ";
     tt++;
@@ -48,7 +48,7 @@ void dfs(Graph g, int v){
         {
             visited[i] = 1;
             dfs(g,i);
-            //visited[i] = 0;
+            //visited[i] = 0;       // only once
         }
     }
 }
@@ -106,7 +106,6 @@ int main(){
         cout << -1;
         return 1;
     }
-    
 
     no_recursion(g,v);
 

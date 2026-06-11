@@ -14,11 +14,11 @@ struct Btnode
     Btnode *rchild;
     Btnode (int d):data(d),lchild(nullptr),rchild(nullptr){}
 };
+Btnode* nodes[999999] = {nullptr};
 
 Btnode* build_bt(){
     int n;
     cin >> n;
-Btnode* nodes[999999] = {nullptr};
 
     memset(nodes,0,sizeof(nodes));
     Btnode* root = nullptr;
