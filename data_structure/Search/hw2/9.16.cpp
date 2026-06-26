@@ -1,3 +1,6 @@
+//问题： 输入卡你，说n个，还是用getline读一整行才过掉所有数据点
+//ac after a hard work
+
 #include <iostream>
 #include <queue>
 #include <stack>
@@ -21,12 +24,22 @@ Btnode* create_bt(int n)
     queue<Btnode*> q;
     string data;
     cin.ignore();
-    getline(cin,data);
+    while (getline(cin,data))
+    {
+        if (data != "")
+        {
+            break;
+        }
+        
+    }
+    
+    
     istringstream sin(data);
     int x;
     int i = 0;
     while (sin >> x)
     {
+       // cout << x;
         Btnode* new_node ;
         if (x == -1)
         {
@@ -38,7 +51,13 @@ Btnode* create_bt(int n)
         if (i == 0)
         {
             root = new_node;
+            i++;
             continue;
+        }
+        while (cur == nullptr)
+        {
+            q.pop();
+            cur = q.front();
         }
         if (cur){
             switch (cnt)
@@ -56,35 +75,43 @@ Btnode* create_bt(int n)
                 break;
             }
         }
-        i++;
+        
     }
     return root;
 }
 
 
 int findk(Btnode* root,int k){
-    static stack<int> all_Res;
+    int ans = -1;
+    Btnode* cur = root;
+    while (cur)
+    {
+        if (k < cur->data)
+        {
+            ans = ans == -1 ? cur->data: min(cur->data,ans);
+            cur = cur->lchild;
+        }
+        else{
+            cur = cur->rchild;
+        }
+    }
+    return ans;
+}
+void pre_bt(Btnode* root)
+{
     if (!root)
     {
-        return -1;
+        return;
     }
-    if (root->data > k)
-    {
-        if (all_Res.empty() || root->data < all_Res.top())
-        {
-            all_Res.push(root->data);
-        }
-        
-    }
-    findk(root->lchild,k);
-    findk(root->rchild,k);
-    return all_Res.empty()? -1 : all_Res.top();
+    cout << root->data << " ";
+    pre_bt(root->lchild);
+    pre_bt(root->rchild);
 }
-
 int main(){
     int n;
     cin >> n;
     Btnode* root = create_bt(n);
+    //pre_bt(root);
     int k;
     cin >> k;
     cout << findk(root, k);

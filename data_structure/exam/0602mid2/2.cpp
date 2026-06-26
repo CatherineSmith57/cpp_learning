@@ -94,10 +94,46 @@ int max_in_min(Btnode* root){
     return all_Res.empty() ? 0 : all_Res.top();
 }
 
+void get_path(Btnode* root,int res){
+    static vector<int> path;
+    static bool found_leaf = 0; 
+    static bool to_leaf = 0;
+    if (!root)
+    {
+        return;
+    }
+    path.push_back(root->data);
+    if (root->data == res)
+    {
+        to_leaf = 1;
+        path.push_back(res);
+    }
+    if (to_leaf)
+    {
+        get_path(root->lchild,res);
+        if (found_leaf)
+        {
+            return;
+        }
+        else get_path(root->rchild,res);
+    }
+    if (is_leaf(root))
+    {
+        for (int i : path)
+        {
+            cout << i << " ";
+        }
+        
+    }
+    
+    path.pop_back();
+}
+
 int main(){
     Btnode* root = build_bt();
     int res = max_in_min(root);
-    cout << res;
+    cout << res << endl;
+    get_path(root,res);
     return 0;
 }
 
