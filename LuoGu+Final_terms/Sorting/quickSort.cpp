@@ -67,8 +67,8 @@ void qsort(int* & num , int left ,int right)
 }
 
 int main(){
-    int n ,k;
-    cin >> n >> k;
+    int n ;//,k;
+    cin >> n;// >> k;
     int *num = new int[n](); // why can allocate so much space to a pointer?
     
     for (int i = 0; i < n; i++)
@@ -78,13 +78,13 @@ int main(){
         num[i] = x;
     }
     qsort(num , 0 , n-1);
-    cout << num[k];
-    cout << '\n';
-    // for (size_t i = 0; i <= n-1; i++)
-    //         {
-    //             printf("  %d ",num[i]);
-    //         }
-    //        cout << '\n';
+    //cout << num[k];
+    //cout << '\n';
+    for (size_t i = 0; i <= n-1; i++)
+            {
+                printf("%d ",num[i]);
+            }
+           cout << '\n';
 
     delete[] num;
     

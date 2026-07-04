@@ -38,3 +38,88 @@
 
 八、类库使用要求
 可以使用数组存储节点。*/
+
+
+#include <iostream>
+#include <vector>
+#include <string>
+using namespace std;
+
+struct Node {
+    int type;
+    long long number;
+    char op;
+    int left;
+    int right;
+};
+
+long long calculate(int root, const vector<Node>& tree) {
+    const Node& node = tree[root];
+
+    if (node.type == 0) {
+        return node.number;
+    }
+
+    long long leftValue = calculate(node.left, tree);
+    long long rightValue = calculate(node.right, tree);
+
+    if (node.op == '+') {
+        return leftValue + rightValue;
+    }
+
+    if (node.op == '-') {
+        return leftValue - rightValue;
+    }
+
+    if (node.op == '*') {
+        return leftValue * rightValue;
+    }
+
+    return leftValue / rightValue;
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    vector<Node> tree(n);
+    vector<bool> isChild(n, false);
+
+    for (int i = 0; i < n; i++) {
+        int id, type, left, right;
+        string value;
+
+        cin >> id >> type >> value >> left >> right;
+
+        tree[id].type = type;
+        tree[id].left = left;
+        tree[id].right = right;
+
+        if (type == 0) {
+            tree[id].number = stoll(value);
+        } else {
+            tree[id].op = value[0];
+        }
+
+        if (left != -1) {
+            isChild[left] = true;
+        }
+
+        if (right != -1) {
+            isChild[right] = true;
+        }
+    }
+
+    int root = -1;
+
+    for (int i = 0; i < n; i++) {
+        if (!isChild[i]) {
+            root = i;
+            break;
+        }
+    }
+
+    cout << calculate(root, tree);
+
+    return 0;
+}
